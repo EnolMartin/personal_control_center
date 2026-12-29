@@ -1,0 +1,252 @@
+// !$*UTF8*$!
+{
+	"classes" = {
+	};
+	"objectVersion" = "56";
+	"archiveVersion" = "1";
+	"objects" = {
+		"1C48CE29E4E135EE62951B22" = {
+			"path" = "App";
+			"isa" = "PBXGroup";
+			"children" = (
+				"45C694EFB21857702361CC3A",
+				"C125CD6FD6C744B3771F66D7",
+			);
+			"sourceTree" = "<group>";
+		};
+		"BC6F7AA49D394CD6B844F088" = {
+			"isa" = "XCConfigurationList";
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+			"buildConfigurations" = (
+				"9EA37926317012B28AB99E5B",
+				"5818B83B221DB87FEC7E3F31",
+			);
+		};
+		"03FC260028FDA1286DBBE810" = {
+			"isa" = "XCConfigurationList";
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+			"buildConfigurations" = (
+				"03FD7327F9CF605CEA3318F8",
+				"DFF34D48C0AEC1CD611F6606",
+			);
+		};
+		"DF891E785808226D241F246E" = {
+			"isa" = "PBXGroup";
+			"sourceTree" = "<group>";
+			"children" = (
+				"1C48CE29E4E135EE62951B22",
+				"FBDC4F23F93125BBEEAE800C",
+			);
+		};
+		"DFF34D48C0AEC1CD611F6606" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"CLANG_WARN_DOCUMENTATION_COMMENTS" = "YES";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+				"ENABLE_STRICT_OBJC_MSGSEND" = "YES";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"GCC_C_LANGUAGE_STANDARD" = "gnu17";
+				"GCC_WARN_UNUSED_VARIABLE" = "YES";
+				"CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER" = "YES";
+				"GCC_WARN_64_TO_32_BIT_CONVERSION" = "YES";
+				"SWIFT_COMPILATION_MODE" = "wholemodule";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"GCC_WARN_UNUSED_FUNCTION" = "YES";
+				"GCC_NO_COMMON_BLOCKS" = "YES";
+				"GCC_WARN_UNDECLARED_SELECTOR" = "YES";
+				"SWIFT_STRICT_CONCURRENCY" = "targeted";
+				"SDKROOT" = "iphoneos";
+				"SWIFT_VERSION" = "5.0";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+			};
+			"name" = "Release";
+		};
+		"059A9154FEAD77FEA3DEA7C4" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"723D91E0929F8006FEE3E40C" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "45C694EFB21857702361CC3A";
+		};
+		"98F54143AB4E86B28C3AFEE0" = {
+			"buildConfigurationList" = "03FC260028FDA1286DBBE810";
+			"targets" = (
+				"E349C41DAA2389473C10EA52",
+			);
+			"developmentRegion" = "es";
+			"knownRegions" = (
+				"es",
+				"en",
+				"Base",
+			);
+			"isa" = "PBXProject";
+			"compatibilityVersion" = "Xcode 14.0";
+			"productRefGroup" = "FBDC4F23F93125BBEEAE800C";
+			"projectDirPath" = "";
+			"attributes" = {
+				"LastUpgradeCheck" = "2600";
+				"BuildIndependentTargetsInParallel" = "YES";
+				"TargetAttributes" = {
+					"E349C41DAA2389473C10EA52" = {
+						"CreatedOnToolsVersion" = "26.0";
+					};
+				};
+			};
+			"hasScannedForEncodings" = "0";
+			"projectRoot" = "";
+			"mainGroup" = "DF891E785808226D241F246E";
+		};
+		"FBDC4F23F93125BBEEAE800C" = {
+			"isa" = "PBXGroup";
+			"name" = "Products";
+			"children" = (
+				"7491E530AA765BB5BA1F75EF",
+			);
+			"sourceTree" = "<group>";
+		};
+		"1C6D6FFB6C85AC534A595383" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				"723D91E0929F8006FEE3E40C",
+				"A932C5646CF304F0816393A0",
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"9EA37926317012B28AB99E5B" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"DEVELOPMENT_TEAM" = "";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "es.enol.personalcenter";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Centro Personal";
+				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.productivity";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "0.1.0";
+			};
+			"name" = "Debug";
+		};
+		"7491E530AA765BB5BA1F75EF" = {
+			"path" = "PersonalCenter.app";
+			"isa" = "PBXFileReference";
+			"includeInIndex" = "0";
+			"explicitFileType" = "wrapper.application";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"45C694EFB21857702361CC3A" = {
+			"path" = "PersonalCenterApp.swift";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"sourceTree" = "<group>";
+		};
+		"E349C41DAA2389473C10EA52" = {
+			"productType" = "com.apple.product-type.application";
+			"productReference" = "7491E530AA765BB5BA1F75EF";
+			"buildConfigurationList" = "BC6F7AA49D394CD6B844F088";
+			"productName" = "PersonalCenter";
+			"isa" = "PBXNativeTarget";
+			"buildPhases" = (
+				"1C6D6FFB6C85AC534A595383",
+				"059A9154FEAD77FEA3DEA7C4",
+				"116A5F2987385A0B1155F475",
+			);
+			"dependencies" = (
+			);
+			"name" = "PersonalCenter";
+			"buildRules" = (
+			);
+		};
+		"03FD7327F9CF605CEA3318F8" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"GCC_WARN_UNUSED_VARIABLE" = "YES";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"GCC_NO_COMMON_BLOCKS" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG $(inherited)";
+				"GCC_OPTIMIZATION_LEVEL" = "0";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"GCC_C_LANGUAGE_STANDARD" = "gnu17";
+				"GCC_WARN_64_TO_32_BIT_CONVERSION" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"ENABLE_TESTABILITY" = "YES";
+				"GCC_WARN_UNUSED_FUNCTION" = "YES";
+				"SDKROOT" = "iphoneos";
+				"CLANG_WARN_DOCUMENTATION_COMMENTS" = "YES";
+				"SWIFT_STRICT_CONCURRENCY" = "targeted";
+				"SWIFT_VERSION" = "5.0";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER" = "YES";
+				"ENABLE_STRICT_OBJC_MSGSEND" = "YES";
+				"GCC_WARN_UNDECLARED_SELECTOR" = "YES";
+			};
+			"name" = "Debug";
+		};
+		"116A5F2987385A0B1155F475" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"5818B83B221DB87FEC7E3F31" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"DEVELOPMENT_TEAM" = "";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "es.enol.personalcenter";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Centro Personal";
+				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.productivity";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "0.1.0";
+			};
+			"name" = "Release";
+		};
+		"C125CD6FD6C744B3771F66D7" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ContentView.swift";
+			"sourceTree" = "<group>";
+		};
+		"A932C5646CF304F0816393A0" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "C125CD6FD6C744B3771F66D7";
+		};
+	};
+	"rootObject" = "98F54143AB4E86B28C3AFEE0";
+}
