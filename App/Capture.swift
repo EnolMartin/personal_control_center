@@ -47,6 +47,7 @@ struct EntryForm<Fields: View>: View {
     let changed: Bool
     var valid = true
     var remove: (() throws -> Void)?
+    var onCommit: ((_ deleted: Bool) -> Void)?
     let save: () throws -> Void
     @ViewBuilder var fields: () -> Fields
 
@@ -80,7 +81,7 @@ struct EntryForm<Fields: View>: View {
                             .foregroundStyle(Theme.expense)
                             .frame(minHeight: 44)
                             .confirmationDialog("¿Eliminar este elemento?", isPresented: $deleting, titleVisibility: .visible) {
-                                Button("Eliminar", role: .destructive) { commit(remove) }
+                                Button("Eliminar", role: .destructive) { commit(remove, deleted: true) }
                             }
                     }
                 }
@@ -103,10 +104,11 @@ struct EntryForm<Fields: View>: View {
         }
     }
 
-    private func commit(_ action: () throws -> Void) {
+    private func commit(_ action: () throws -> Void, deleted: Bool = false) {
         do {
             try action()
             try context.save()
+            onCommit?(deleted)
             dismiss()
         } catch {
             context.rollback()

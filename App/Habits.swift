@@ -7,6 +7,13 @@ final class CompletionStore {
     private(set) var changeID = UUID()
     private var revert: (() -> Void)?
     var failed = false
+    var canUndo: Bool { revert != nil }
+
+    func taskSaved(_ message: String) {
+        clear()
+        self.message = message
+        changeID = UUID()
+    }
 
     func change(_ item: any PersistentModel, message: String, undoable: Bool, toggle: @escaping () -> Void) {
         guard let context = item.modelContext else { return }

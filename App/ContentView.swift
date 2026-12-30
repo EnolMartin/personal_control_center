@@ -41,10 +41,14 @@ struct ContentView: View {
     @State private var settings = false
     @State private var business = false
     @State private var completion = CompletionStore()
+    @Query(filter: #Predicate<DailyTask> { !$0.isDone && $0.reminderID != nil })
+    private var scheduledTasks: [DailyTask]
+    @State private var reminderFailed = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("appearance") private var appearance = "Sistema"
 
     var body: some View {
+        let reminders = scheduledTasks.compactMap(TaskReminder.init)
         TimelineView(.everyMinute) { timeline in
             let today = Calendar.current.startOfDay(for: timeline.date)
             ScrollView {
@@ -80,10 +84,13 @@ struct ContentView: View {
                         HStack {
                             Text(message)
                             Spacer()
-                            Button("Deshacer") { completion.undo() }
-                                .fontWeight(.semibold).foregroundStyle(Theme.accent)
-                                .frame(minHeight: 44)
+                            if completion.canUndo {
+                                Button("Deshacer") { completion.undo() }
+                                    .fontWeight(.semibold).foregroundStyle(Theme.accent)
+                                    .frame(minHeight: 44)
+                            }
                         }
+                        .frame(minHeight: 44)
                         .padding(.horizontal, Theme.inset)
                         .background(Theme.control, in: RoundedRectangle(cornerRadius: 14))
                         .padding(.horizontal, Theme.margin)
@@ -97,10 +104,18 @@ struct ContentView: View {
             }
         }
         .background(Theme.background.ignoresSafeArea())
-        .environment(completion)
         .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: completion.changeID)
         .sensoryFeedback(.success, trigger: completion.changeID)
-        .onChange(of: editor?.id) { completion.clear() }
+        .onChange(of: editor?.id) { _, id in if id != nil { completion.clear() } }
+        .task(id: reminders) {
+            do { try await TaskReminder.refresh(reminders) }
+            catch { if !Task.isCancelled { reminderFailed = true } }
+        }
+        .alert("No se pudieron actualizar los recordatorios", isPresented: $reminderFailed) {
+            Button("Aceptar", role: .cancel) {}
+        } message: {
+            Text("Tus tareas siguen guardadas. Revisa las notificaciones en Ajustes.")
+        }
         .alert("No se pudo guardar el cambio", isPresented: $completion.failed) {
             Button("Aceptar", role: .cancel) {}
         }
@@ -134,6 +149,7 @@ struct ContentView: View {
             case .habit(let habit): HabitEditor(habit: habit)
             }
         }
+        .environment(completion)
         .font(.callout)
         .buttonStyle(.plain)
         .foregroundStyle(Theme.text)

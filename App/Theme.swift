@@ -13,6 +13,8 @@ enum Theme {
     static let expense = pair(0xB3261E, 0xE0675F)
     static let saving = pair(0x2F6FAB, 0x689DDA)
     static let investment = pair(0x8F6212, 0xC2913F)
+    static let purple = pair(0x7D4F99, 0xB389C9)
+    static let orange = pair(0xB0531F, 0xE08A5F)
 
     static let margin: CGFloat = 20
     static let inset: CGFloat = 16
@@ -28,6 +30,18 @@ enum Theme {
                            green: CGFloat((value >> 8) & 255) / 255,
                            blue: CGFloat(value & 255) / 255, alpha: 1)
         })
+    }
+}
+
+extension ProjectColor {
+    var tint: Color {
+        switch self {
+        case .green: Theme.accent
+        case .blue: Theme.saving
+        case .ochre: Theme.investment
+        case .purple: Theme.purple
+        case .orange: Theme.orange
+        }
     }
 }
 
@@ -57,13 +71,14 @@ struct Panel<Content: View>: View {
 struct CheckButton: View {
     let title: String
     let done: Bool
+    var color = Theme.accent
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             Circle()
-                .strokeBorder(Theme.accent, lineWidth: 2)
-                .background(Circle().fill(done ? Theme.accent : .clear))
+                .strokeBorder(color, lineWidth: 2)
+                .background(Circle().fill(done ? color : .clear))
                 .overlay {
                     if done {
                         Image(systemName: "checkmark").font(.caption.bold()).foregroundStyle(Theme.onAccent)

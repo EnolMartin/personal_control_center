@@ -28,7 +28,7 @@ struct PersonalCenterApp: App {
 
     private func openAgenda() {
         do {
-            container = try ModelContainer(for: DailyTask.self, Habit.self, Movement.self, Note.self)
+            container = try ModelContainer(for: DailyTask.self, Project.self, Habit.self, Movement.self, Note.self)
         } catch {
             failed = true
         }
