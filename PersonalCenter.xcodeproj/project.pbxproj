@@ -11,6 +11,17 @@
 			"children" = (
 				"45C694EFB21857702361CC3A",
 				"C125CD6FD6C744B3771F66D7",
+				"C426E359D41D4038831B5ED7",
+				"F8BA640C9D7A479AAB360000",
+				"F8BA640C9D7A479AAB360002",
+				"F8BA640C9D7A479AAB360004",
+				"F8BA640C9D7A479AAB360006",
+				"F8BA640C9D7A479AAB360008",
+				"F8BA640C9D7A479AAB36000A",
+				"F8BA640C9D7A479AAB36000C",
+				"F8BA640C9D7A479AAB36000E",
+				"F8BA640C9D7A479AAB360010",
+				"F8BA640C9D7A479AAB360012",
 			);
 			"sourceTree" = "<group>";
 		};
@@ -76,6 +87,116 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "45C694EFB21857702361CC3A";
 		};
+		"F8BA640C9D7A479AAB360000" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Capture.swift";
+			"sourceTree" = "<group>";
+		};
+		"F8BA640C9D7A479AAB360001" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F8BA640C9D7A479AAB360000";
+		};
+		"F8BA640C9D7A479AAB360002" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "FinanceView.swift";
+			"sourceTree" = "<group>";
+		};
+		"F8BA640C9D7A479AAB360003" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F8BA640C9D7A479AAB360002";
+		};
+		"F8BA640C9D7A479AAB360004" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Habit.swift";
+			"sourceTree" = "<group>";
+		};
+		"F8BA640C9D7A479AAB360005" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F8BA640C9D7A479AAB360004";
+		};
+		"F8BA640C9D7A479AAB360006" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Habits.swift";
+			"sourceTree" = "<group>";
+		};
+		"F8BA640C9D7A479AAB360007" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F8BA640C9D7A479AAB360006";
+		};
+		"F8BA640C9D7A479AAB360008" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Movement.swift";
+			"sourceTree" = "<group>";
+		};
+		"F8BA640C9D7A479AAB360009" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F8BA640C9D7A479AAB360008";
+		};
+		"F8BA640C9D7A479AAB36000A" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "MovementEditor.swift";
+			"sourceTree" = "<group>";
+		};
+		"F8BA640C9D7A479AAB36000B" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F8BA640C9D7A479AAB36000A";
+		};
+		"F8BA640C9D7A479AAB36000C" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Note.swift";
+			"sourceTree" = "<group>";
+		};
+		"F8BA640C9D7A479AAB36000D" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F8BA640C9D7A479AAB36000C";
+		};
+		"F8BA640C9D7A479AAB36000E" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "NotesView.swift";
+			"sourceTree" = "<group>";
+		};
+		"F8BA640C9D7A479AAB36000F" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F8BA640C9D7A479AAB36000E";
+		};
+		"F8BA640C9D7A479AAB360010" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "OrganizationView.swift";
+			"sourceTree" = "<group>";
+		};
+		"F8BA640C9D7A479AAB360011" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F8BA640C9D7A479AAB360010";
+		};
+		"F8BA640C9D7A479AAB360012" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Theme.swift";
+			"sourceTree" = "<group>";
+		};
+		"F8BA640C9D7A479AAB360013" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F8BA640C9D7A479AAB360012";
+		};
+		"C426E359D41D4038831B5ED7" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "DailyTask.swift";
+			"sourceTree" = "<group>";
+		};
+		"0B3DE1EA17174A1D828FA293" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "C426E359D41D4038831B5ED7";
+		};
 		"98F54143AB4E86B28C3AFEE0" = {
 			"buildConfigurationList" = "03FC260028FDA1286DBBE810";
 			"targets" = (
@@ -118,6 +239,17 @@
 			"files" = (
 				"723D91E0929F8006FEE3E40C",
 				"A932C5646CF304F0816393A0",
+				"0B3DE1EA17174A1D828FA293",
+				"F8BA640C9D7A479AAB360001",
+				"F8BA640C9D7A479AAB360003",
+				"F8BA640C9D7A479AAB360005",
+				"F8BA640C9D7A479AAB360007",
+				"F8BA640C9D7A479AAB360009",
+				"F8BA640C9D7A479AAB36000B",
+				"F8BA640C9D7A479AAB36000D",
+				"F8BA640C9D7A479AAB36000F",
+				"F8BA640C9D7A479AAB360011",
+				"F8BA640C9D7A479AAB360013",
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
