@@ -48,6 +48,8 @@ struct EntryForm<Fields: View>: View {
     var valid = true
     var remove: (() throws -> Void)?
     var onCommit: ((_ deleted: Bool) -> Void)?
+    var saveFollowing: (() throws -> Void)?
+    var removeFollowing: (() throws -> Void)?
     let save: () throws -> Void
     @ViewBuilder var fields: () -> Fields
 
@@ -55,6 +57,7 @@ struct EntryForm<Fields: View>: View {
     @Environment(\.dismiss) private var dismiss
     @State private var discard = false
     @State private var deleting = false
+    @State private var choosingScope = false
     @State private var error: String?
 
     var body: some View {
@@ -81,13 +84,20 @@ struct EntryForm<Fields: View>: View {
                             .foregroundStyle(Theme.expense)
                             .frame(minHeight: 44)
                             .confirmationDialog("¿Eliminar este elemento?", isPresented: $deleting, titleVisibility: .visible) {
-                                Button("Eliminar", role: .destructive) { commit(remove, deleted: true) }
+                                if let removeFollowing {
+                                    Button("Solo este", role: .destructive) { commit(remove, deleted: true) }
+                                    Button("Este y los siguientes", role: .destructive) { commit(removeFollowing, deleted: true) }
+                                } else {
+                                    Button("Eliminar", role: .destructive) { commit(remove, deleted: true) }
+                                }
                             }
                     }
                 }
             }
             .scrollDismissesKeyboard(.interactively)
-            Button { commit(save) } label: {
+            Button {
+                if saveFollowing != nil { choosingScope = true } else { commit(save) }
+            } label: {
                 Text("Guardar").font(.headline)
                     .frame(maxWidth: .infinity, minHeight: Theme.row)
                     .foregroundStyle(Theme.onAccent)
@@ -95,6 +105,10 @@ struct EntryForm<Fields: View>: View {
             }
             .disabled(!valid)
             .opacity(valid ? 1 : 0.55)
+            .confirmationDialog("¿Qué movimientos quieres cambiar?", isPresented: $choosingScope, titleVisibility: .visible) {
+                Button("Solo este") { commit(save) }
+                if let saveFollowing { Button("Este y los siguientes") { commit(saveFollowing) } }
+            }
         }
         .padding(.horizontal, Theme.margin)
         .padding(.bottom, Theme.gap)
@@ -112,7 +126,8 @@ struct EntryForm<Fields: View>: View {
             dismiss()
         } catch {
             context.rollback()
-            self.error = (error as? EntryError)?.message ?? "No se pudo guardar el cambio. Inténtalo de nuevo."
+            self.error = (error as? EntryError)?.message ?? (error as? InsufficientSavings)?.errorDescription
+                ?? "No se pudo guardar el cambio. Inténtalo de nuevo."
         }
     }
 }

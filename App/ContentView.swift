@@ -40,10 +40,15 @@ struct ContentView: View {
     @State private var editor: Editor?
     @State private var settings = false
     @State private var business = false
+    @State private var financePage = FinancePage.overview
+    @State private var financeMonth = Date.now
     @State private var completion = CompletionStore()
     @Query(filter: #Predicate<DailyTask> { !$0.isDone && $0.reminderID != nil })
     private var scheduledTasks: [DailyTask]
     @State private var reminderFailed = false
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.modelContext) private var context
+    @State private var recurringError: String?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("appearance") private var appearance = "Sistema"
 
@@ -60,13 +65,13 @@ struct ContentView: View {
                         HabitList(today: today, summary: true, editor: $editor)
                         Button {
                             business = false
+                            financeMonth = .now
                             tab = .finance
                         } label: {
                             FinanceSummary(today: today)
                         }
                     case .finance:
-                        Text(tab.rawValue).pageTitle()
-                        FinanceView(business: $business, editor: $editor)
+                        FinanceView(business: $business, editor: $editor, page: $financePage, month: $financeMonth)
                     case .organization:
                         Text(tab.rawValue).pageTitle()
                         OrganizationView(today: today, editor: $editor)
@@ -78,6 +83,7 @@ struct ContentView: View {
                 .padding(.vertical, Theme.gap)
             }
             .id(tab)
+            .id(financePage)
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 6) {
                     if let message = completion.message {
@@ -99,11 +105,21 @@ struct ContentView: View {
                             completion.clear()
                         }
                     }
-                    BottomBar(tab: $tab) { adding = true }
+                    if financePage != .search { BottomBar(tab: $tab) { adding = true } }
                 }
             }
+            .task(id: today) { postMonthlyMovements() }
         }
+        .onChange(of: tab) { _, _ in financePage = .overview }
         .background(Theme.background.ignoresSafeArea())
+        .onChange(of: phase) { _, value in
+            if value == .active { postMonthlyMovements() }
+        }
+        .alert("Movimientos mensuales", isPresented: Binding(
+            get: { recurringError != nil }, set: { if !$0 { recurringError = nil } }
+        )) {
+            Button("Aceptar", role: .cancel) {}
+        } message: { Text(recurringError ?? "") }
         .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: completion.changeID)
         .sensoryFeedback(.success, trigger: completion.changeID)
         .onChange(of: editor?.id) { _, id in if id != nil { completion.clear() } }
@@ -155,6 +171,19 @@ struct ContentView: View {
         .foregroundStyle(Theme.text)
         .tint(Theme.accent)
         .preferredColorScheme(appearance == "Sistema" ? nil : appearance == "Claro" ? .light : .dark)
+    }
+
+    private func postMonthlyMovements() {
+        do {
+            let complete = try MonthlyRule.postDue(in: context)
+            if context.hasChanges { try context.save() }
+            if !complete {
+                recurringError = "Hay una retirada o un traspaso pendiente por falta de ahorro."
+            }
+        } catch {
+            context.rollback()
+            recurringError = "No se pudieron registrar los movimientos mensuales. Vuelve a abrir la app."
+        }
     }
 
     private func header(_ today: Date) -> some View {

@@ -24,6 +24,9 @@
 				"F8BA640C9D7A479AAB360012",
 				"F8BA640C9D7A479AAB360014",
 				"F8BA640C9D7A479AAB360016",
+				"F8BA640C9D7A479AAB360018",
+				"F8BA640C9D7A479AAB36001A",
+				"F8BA640C9D7A479AAB36001C",
 			);
 			"sourceTree" = "<group>";
 		};
@@ -189,6 +192,36 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "F8BA640C9D7A479AAB360014";
 		};
+		"F8BA640C9D7A479AAB360018" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "FinanceModels.swift";
+			"sourceTree" = "<group>";
+		};
+		"F8BA640C9D7A479AAB360019" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F8BA640C9D7A479AAB360018";
+		};
+		"F8BA640C9D7A479AAB36001A" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "FinanceDetails.swift";
+			"sourceTree" = "<group>";
+		};
+		"F8BA640C9D7A479AAB36001B" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F8BA640C9D7A479AAB36001A";
+		};
+		"F8BA640C9D7A479AAB36001C" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "FinanceStatistics.swift";
+			"sourceTree" = "<group>";
+		};
+		"F8BA640C9D7A479AAB36001D" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F8BA640C9D7A479AAB36001C";
+		};
 		"F8BA640C9D7A479AAB360016" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
@@ -274,6 +307,9 @@
 				"F8BA640C9D7A479AAB360013",
 				"F8BA640C9D7A479AAB360015",
 				"F8BA640C9D7A479AAB360017",
+				"F8BA640C9D7A479AAB360019",
+				"F8BA640C9D7A479AAB36001B",
+				"F8BA640C9D7A479AAB36001D",
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
