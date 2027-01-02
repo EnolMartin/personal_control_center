@@ -29,7 +29,8 @@ struct PersonalCenterApp: App {
     private func openAgenda() {
         do {
             let store = try ModelContainer(for: DailyTask.self, Project.self, Habit.self, Movement.self, Note.self,
-                                           MoneyCategory.self, SavingsGoal.self, InvestmentValue.self, MonthlyRule.self)
+                                           MoneyCategory.self, SavingsGoal.self, InvestmentValue.self, MonthlyRule.self,
+                                           PersonalGoal.self, SmokeFreePeriod.self)
             try MoneyCategory.seedIfNeeded(in: store.mainContext)
             container = store
         } catch {

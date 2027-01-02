@@ -48,10 +48,11 @@ struct MovementEditor: View {
     @FocusState private var focused: Bool
     @ScaledMetric private var amountSize = 42.0
 
-    init(kind: MovementKind, entry: Movement?, business: Bool) {
+    init(kind: MovementKind, entry: Movement?, business: Bool, project: Project? = nil) {
         self.kind = kind
         self.entry = entry
-        let initial = Draft(entry, business: business)
+        var initial = Draft(entry, business: business)
+        if entry == nil { initial.project = project }
         original = initial
         _draft = State(initialValue: initial)
         _more = State(initialValue: entry != nil)
@@ -211,7 +212,7 @@ struct MovementEditor: View {
             Divider()
             Menu {
                 Button("Ninguno") { draft.project = nil }
-                ForEach(projects) { project in Button(project.name) { draft.project = project } }
+                ForEach(projects.filter { !$0.archived }) { project in Button(project.name) { draft.project = project } }
             } label: { LabeledContent("Proyecto", value: draft.project?.name ?? "Ninguno").panelRow() }
             Divider()
             Menu {

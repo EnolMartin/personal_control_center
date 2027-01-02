@@ -5,6 +5,8 @@ import SwiftData
 final class Project {
     var name: String
     var color: ProjectColor
+    var details = ""
+    var archived = false
 
     init(name: String, color: ProjectColor) {
         self.name = name

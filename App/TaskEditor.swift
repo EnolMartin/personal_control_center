@@ -51,9 +51,10 @@ struct TaskEditor: View {
     @Environment(\.modelContext) private var context
     @Environment(CompletionStore.self) private var completion
 
-    init(task: DailyTask?) {
+    init(task: DailyTask?, project: Project? = nil) {
         self.task = task
-        let initial = Draft(task)
+        var initial = Draft(task)
+        if task == nil { initial.project = project }
         original = initial
         _draft = State(initialValue: initial)
         _more = State(initialValue: task != nil)
@@ -167,7 +168,7 @@ struct TaskEditor: View {
     private var projectMenu: some View {
         Menu {
             Button("Ninguno") { draft.project = nil }
-            ForEach(projects) { project in
+            ForEach(projects.filter { !$0.archived }) { project in
                 Button(project.name) { draft.project = project }
             }
             Button("Nuevo proyecto") {

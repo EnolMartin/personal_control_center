@@ -22,6 +22,8 @@ enum Editor: Identifiable {
     case movement(MovementKind, Movement?)
     case note(Note?)
     case habit(Habit?)
+    case project(Project?)
+    case goal(PersonalGoal?, Project?)
 
     var id: String {
         switch self {
@@ -29,6 +31,8 @@ enum Editor: Identifiable {
         case .movement(let kind, _): kind.rawValue
         case .note: "Nota"
         case .habit: "Hábito"
+        case .project: "Proyecto"
+        case .goal: "Meta"
         }
     }
 }
@@ -42,9 +46,11 @@ struct ContentView: View {
     @State private var business = false
     @State private var financePage = FinancePage.overview
     @State private var financeMonth = Date.now
+    @State private var organization = OrganizationPage.section(.tasks)
     @State private var completion = CompletionStore()
     @Query(filter: #Predicate<DailyTask> { !$0.isDone && $0.reminderID != nil })
     private var scheduledTasks: [DailyTask]
+    @Query private var habits: [Habit]
     @State private var reminderFailed = false
     @Environment(\.scenePhase) private var phase
     @Environment(\.modelContext) private var context
@@ -53,16 +59,19 @@ struct ContentView: View {
     @AppStorage("appearance") private var appearance = "Sistema"
 
     var body: some View {
-        let reminders = scheduledTasks.compactMap(TaskReminder.init)
         TimelineView(.everyMinute) { timeline in
             let today = Calendar.current.startOfDay(for: timeline.date)
+            let reminders = scheduledTasks.compactMap(TaskReminder.init) + habits.flatMap { $0.reminders(from: timeline.date) }
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.gap) {
                     switch tab {
                     case .today:
                         header(today)
                         TaskList(today: today, summary: true, editor: $editor)
-                        HabitList(today: today, summary: true, editor: $editor)
+                        HabitList(today: today, summary: true) { habit in
+                            organization = .habit(habit)
+                            tab = .organization
+                        }
                         Button {
                             business = false
                             financeMonth = .now
@@ -73,8 +82,7 @@ struct ContentView: View {
                     case .finance:
                         FinanceView(business: $business, editor: $editor, page: $financePage, month: $financeMonth)
                     case .organization:
-                        Text(tab.rawValue).pageTitle()
-                        OrganizationView(today: today, editor: $editor)
+                        OrganizationView(today: today, page: $organization, editor: $editor)
                     case .notes:
                         NotesView(editor: $editor)
                     }
@@ -84,6 +92,7 @@ struct ContentView: View {
             }
             .id(tab)
             .id(financePage)
+            .id(organization)
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 6) {
                     if let message = completion.message {
@@ -109,8 +118,15 @@ struct ContentView: View {
                 }
             }
             .task(id: today) { postMonthlyMovements() }
+            .task(id: reminders) {
+                do { try await TaskReminder.refresh(reminders) }
+                catch { if !Task.isCancelled { reminderFailed = true } }
+            }
         }
-        .onChange(of: tab) { _, _ in financePage = .overview }
+        .onChange(of: tab) { _, selected in
+            financePage = .overview
+            if selected != .organization { organization = .section(.tasks) }
+        }
         .background(Theme.background.ignoresSafeArea())
         .onChange(of: phase) { _, value in
             if value == .active { postMonthlyMovements() }
@@ -123,14 +139,10 @@ struct ContentView: View {
         .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: completion.changeID)
         .sensoryFeedback(.success, trigger: completion.changeID)
         .onChange(of: editor?.id) { _, id in if id != nil { completion.clear() } }
-        .task(id: reminders) {
-            do { try await TaskReminder.refresh(reminders) }
-            catch { if !Task.isCancelled { reminderFailed = true } }
-        }
         .alert("No se pudieron actualizar los recordatorios", isPresented: $reminderFailed) {
             Button("Aceptar", role: .cancel) {}
         } message: {
-            Text("Tus tareas siguen guardadas. Revisa las notificaciones en Ajustes.")
+            Text("Tus datos siguen guardados. Revisa las notificaciones en Ajustes.")
         }
         .alert("No se pudo guardar el cambio", isPresented: $completion.failed) {
             Button("Aceptar", role: .cancel) {}
@@ -158,11 +170,19 @@ struct ContentView: View {
         }
         .fullScreenCover(item: $editor) { choice in
             switch choice {
-            case .task(let task): TaskEditor(task: task)
+            case .task(let task): TaskEditor(task: task, project: organization.activeProject)
             case .movement(let kind, let entry):
-                MovementEditor(kind: kind, entry: entry, business: tab == .finance && business)
-            case .note(let note): NoteEditor(note: note)
-            case .habit(let habit): HabitEditor(habit: habit)
+                MovementEditor(kind: kind, entry: entry, business: tab == .finance && business,
+                               project: organization.activeProject)
+            case .note(let note): NoteEditor(note: note, project: organization.activeProject)
+            case .habit(let habit):
+                HabitEditor(habit: habit) { organization = .section(.habits) }
+            case .project(let project):
+                ProjectEditor(project: project) { organization = .section(.projects) }
+            case .goal(let goal, let project):
+                PersonalGoalEditor(goal: goal, project: project) {
+                    organization = project.map(OrganizationPage.project) ?? .section(.goals)
+                }
             }
         }
         .environment(completion)
